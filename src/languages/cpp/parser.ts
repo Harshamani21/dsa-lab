@@ -1,3 +1,18 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The parser for C++, C and Java: turns the tokens from the lexer into the program
+ *   tree (AST) that the interpreter runs.
+ *
+ * HOW IT WORKS
+ *   - Recursive descent: one function per grammar rule (parseStatement, parseExpr,
+ *     parseUnary, parsePrimary...), following operator precedence.
+ *   - Java mode reads the class wrapper, modifiers (public static ...), int[] arrays,
+ *     `new`, `.length` and qualified calls such as System.out.println.
+ *   - C mode allows `&x` (only used with scanf).
+ *   - Error messages are written for beginners: a missing ';' points at the end of
+ *     the previous line, an unclosed '{' says where it was opened, and features that
+ *     are not supported (pointers, classes, maps...) say so with an alternative.
+ */
 import { lex, CompileError, type Token } from './lexer';
 import type { Declarator, Expr, FuncDecl, Lang, Loc, Param, Program, Stmt, TypeSpec } from './ast';
 

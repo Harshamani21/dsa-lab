@@ -1,3 +1,25 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The heart of DSA Lab: a tracing interpreter. It executes the program tree one
+ *   statement at a time and records every step for the visualization.
+ *
+ * HOW IT WORKS
+ *   - Values: numbers, chars and booleans are stored directly; arrays, vectors,
+ *     lists, strings, stacks and queues are objects with an id, so the visualizer
+ *     can follow the same array as it changes.
+ *   - Each meaningful action (declare, assign, check a condition, loop, call,
+ *     return, print, read input) is saved as a Step with a snapshot of all frames and
+ *     objects and the events that happened (compare, read, write, swap ...).
+ *   - Swaps written with a temp variable are detected and shown as one swap.
+ *   - Language rules come from flags: Python (dynamic types, //, **, negative
+ *     indexes, slicing, list methods), Java (references, String methods, Scanner,
+ *     ArrayList/Stack/Queue) and C (printf/scanf). C++ is the default.
+ *   - Errors are explained with context: which loop and which index went out of
+ *     bounds, which variable was never given a value, why recursion never stops.
+ *   - Safety limits stop endless loops, very deep recursion and huge outputs.
+ *   - When input runs out in interactive mode it throws NeedInputSig, which pauses
+ *     the run so the console can ask the user.
+ */
 import type {
   CallNode, Counters, Diagnostic, LoopInfo, ObjKind, SFrame, SObject, SValue, SVar, Step, StepKind, TraceEvent,
 } from '../../engine/types';

@@ -1,5 +1,13 @@
-// The same lessons in Python, Java and C. Every variant is real code run by the engine;
-// variable names match the C++ version so the lesson checks work in every language.
+/*
+ * WHAT THIS FILE DOES
+ *   The same lessons written in Python, Java and C, plus the Playground starter for
+ *   each language and a blank template.
+ *
+ * HOW IT WORKS
+ *   VARIANTS maps a lesson id to its code per language. Variable names (arr,
+ *   target ...) and printed output match the C++ version, so the same lesson checks
+ *   work in every language. Lessons missing here fall back to the C++ code.
+ */
 import type { Lang } from '../languages/cpp/ast';
 
 export interface Variant {

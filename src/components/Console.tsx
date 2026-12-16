@@ -1,3 +1,16 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The interactive console under the editor: shows what the program printed and
+ *   lets the user type input when the program asks for it (cin, scanf, Scanner,
+ *   input()).
+ *
+ * HOW IT WORKS
+ *   - The input line is only enabled while the program is waiting for input.
+ *   - Each typed line is remembered with the output position where it was typed
+ *     (an "Echo"), so prompts and answers are shown in order, like a real terminal.
+ *   - Enter submits the line; EOF tells the program there is no more input; the
+ *     "Try" button types a lesson's example input in one click.
+ */
 import { useEffect, useRef, useState } from 'react';
 
 export interface Echo {

@@ -1,3 +1,14 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Saves things in the browser so they survive a page reload: saved snippets,
+ *   drafts of edited lessons, and the last language and lesson.
+ *
+ * HOW IT WORKS
+ *   Everything goes to localStorage under keys that start with "dsa-lab:". Drafts
+ *   are stored per lesson and language. safeGet/safeSet catch errors, because some
+ *   browsers block storage (private mode, embedded frames); the app then still
+ *   works, it just does not remember anything.
+ */
 export interface Snippet {
   id: string;
   name: string;

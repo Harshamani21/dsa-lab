@@ -1,3 +1,13 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Runs every lesson in every language it is available in (C++, Python, Java, C)
+ *   and makes sure it works. Run with `npm test`.
+ *
+ * HOW IT WORKS
+ *   Normal lessons must run without errors and pass their lesson check.
+ *   "Challenge" lessons contain a deliberate bug, so they must produce an error or a
+ *   failed check. A failure message shows the language, output and errors.
+ */
 import { describe, it, expect } from 'vitest';
 import { runCode } from '../src/languages/cpp';
 import { TOPICS, hasVariant, lessonCode } from '../src/lessons';

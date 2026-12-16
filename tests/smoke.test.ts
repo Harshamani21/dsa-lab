@@ -1,3 +1,14 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Quick end-to-end tests of the Python, Java and C support and of interactive
+ *   input. Run with `npm test`.
+ *
+ * HOW IT WORKS
+ *   It runs a bubble sort that reads input in each language and checks the exact
+ *   output, checks that interactive mode pauses with `needsInput` when input runs
+ *   out, and checks that typical Python errors (IndexError, a missing ':', adding
+ *   text and a number) are reported with the right message and line.
+ */
 import { describe, it, expect } from 'vitest';
 import { runCode } from '../src/languages/cpp/index';
 

@@ -1,4 +1,13 @@
-# Builds the site with Vite and publishes dist/ to GitHub Pages on every push to main.
+# WHAT THIS FILE DOES
+#   Publishes the website to GitHub Pages automatically every time code is pushed
+#   to the main branch (it can also be started by hand from the Actions tab).
+#
+# HOW IT WORKS
+#   1. build job: downloads the code, installs Node.js 24 and the packages, runs
+#      the tests (a failing test stops the deploy), builds the site into dist/, and
+#      uploads dist/ as the Pages artifact.
+#   2. deploy job: hands that artifact to GitHub Pages, which serves it at
+#      https://harshamani21.github.io/dsa-lab/
 name: Deploy to GitHub Pages
 
 on:

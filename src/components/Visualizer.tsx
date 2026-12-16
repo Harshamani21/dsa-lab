@@ -1,3 +1,20 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The live visualization panel. It draws the program's data at the current step:
+ *   arrays and lists as cells or bars, 2-D arrays as grids, stacks and queues,
+ *   simple variables, and the recursion tree.
+ *
+ * HOW IT WORKS
+ *   Nothing here is pre-animated. It reads the snapshot recorded for the step:
+ *   - collectObjects() finds every array/list reachable from the variables in scope.
+ *   - The step's events say what happened: cells being compared (yellow + an arc),
+ *     swapped (red, with a swap animation), written (blue) or read.
+ *   - Integer variables used as indexes (i, j, low, mid, high...) are drawn as
+ *     pointer arrows under the cells they point at.
+ *   - Cells that will never change again (from RunResult.lastWrite) turn green.
+ *   - The recursion tree is built from the list of function calls and highlights
+ *     the calls that are active at this step.
+ */
 import { useMemo, useState } from 'react';
 import type { CallNode, RunResult, SObject, Step, SValue, TraceEvent } from '../engine/types';
 

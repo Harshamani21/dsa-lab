@@ -1,3 +1,20 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The entry point of the execution engine for every language: runCode(lang, code,
+ *   input) turns source code into a RunResult.
+ *
+ * HOW IT WORKS
+ *   1. Parse: Python goes to python/parser.ts, C/C++/Java go to cpp/parser.ts.
+ *      Both produce the same tree of the program (an AST, see ast.ts).
+ *      Syntax errors stop here and are returned as explained diagnostics.
+ *   2. Check: analyzer.ts looks for mistakes before running (undeclared names,
+ *      wrong method names, missing main...). Errors stop the run.
+ *   3. Run: interpreter.ts executes the tree step by step and records the trace.
+ *      Runtime errors (out-of-bounds, divide by zero, endless recursion...) are
+ *      recorded as a final error step with an explanation.
+ *   4. In interactive mode, running out of input is not an error: the result says
+ *      needsInput so the console can ask the user.
+ */
 import type { Diagnostic, LanguageBackend, RunResult } from '../../engine/types';
 import { parse } from './parser';
 import { parsePython } from '../python/parser';

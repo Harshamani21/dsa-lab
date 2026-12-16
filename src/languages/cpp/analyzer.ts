@@ -1,5 +1,18 @@
-// Static checks run before execution: "compile errors" a beginner would get from g++,
-// rewritten in plain language, plus lint-style warnings about common logic slips.
+/*
+ * WHAT THIS FILE DOES
+ *   Checks the program before it runs and explains mistakes in plain English.
+ *
+ * HOW IT WORKS
+ *   It walks the AST while keeping track of which variables exist in each scope.
+ *   - Errors (the program does not start): using a name that was never declared
+ *     (with a "did you mean ...?" suggestion), calling an unknown function, the wrong
+ *     number of arguments, methods that a type does not have, comparing a char with
+ *     "text", assigning to a const, a missing main, C++-only code in a C program.
+ *   - Warnings (the program still runs): '=' inside a condition, a stray ';' after
+ *     if/for/while, loops whose update goes the wrong way, a swap that loses a value,
+ *     a swap function that receives copies, a function that never returns.
+ *   Python is skipped here: its mistakes are reported while it runs.
+ */
 import type { Diagnostic } from '../../engine/types';
 import type { Expr, FuncDecl, Program, Stmt, TypeSpec } from './ast';
 

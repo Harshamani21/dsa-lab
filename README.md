@@ -67,6 +67,43 @@ Each issue explains **what the code is doing → what it should do → the expec
 
 **Not supported yet** (the editor says so clearly): pointers, `struct`/`class`, `new`/`delete`, templates, `map`/`set`/`pair`, `printf`/`scanf`. Linked Lists and Trees are listed as *planned* modules because they need struct + pointer support.
 
+## Project files: what each one does
+
+Every code file also starts with a short "What this file does / How it works" note.
+
+**How a run flows through the code:** you press Run → `App.tsx` sends the code to `engine/runner.ts` → a background worker (`engine/worker.ts`) calls `runCode()` in `languages/cpp/index.ts` → the code is parsed (`parser.ts` for C/C++/Java, `python/parser.ts` for Python), checked (`analyzer.ts`) and executed step by step (`interpreter.ts`) → the recorded steps come back → `Visualizer.tsx`, `LearnPanel.tsx` and `Console.tsx` draw them.
+
+| File | What it does |
+|---|---|
+| `index.html` | The single web page; loads `src/main.tsx`. |
+| `src/main.tsx` | Starts the React app. |
+| `src/App.tsx` | The main screen: language picker, toolbar, the three panels, playback, console input flow, lesson checks. |
+| `src/index.css` | Global styles, editor highlight colours, animations. |
+| `src/components/CodeEditor.tsx` | The Monaco code editor, with current-line and error highlighting. |
+| `src/components/Console.tsx` | Program output and the input line that appears when the program asks for input. |
+| `src/components/Visualizer.tsx` | Draws arrays, grids, stacks/queues, pointers, compares/swaps and the recursion tree for the current step. |
+| `src/components/LearnPanel.tsx` | Lesson, Step, Variables, Call stack, I/O, History and Issues tabs. |
+| `src/engine/types.ts` | The trace format (RunResult, Step, events) shared by the engine and the screen. |
+| `src/engine/runner.ts` | Runs code in a fresh sandboxed worker with a 10-second limit. |
+| `src/engine/worker.ts` | The code inside the worker: runs the program and sends back the result. |
+| `src/languages/cpp/index.ts` | `runCode()`: parse → check → run, for all four languages. |
+| `src/languages/cpp/lexer.ts` | Splits C/C++/Java source into tokens. |
+| `src/languages/cpp/ast.ts` | The shape of a parsed program, shared by all languages. |
+| `src/languages/cpp/parser.ts` | Builds the program tree for C++, C and Java, with beginner-friendly syntax errors. |
+| `src/languages/cpp/analyzer.ts` | Finds mistakes before running (undeclared names, wrong methods, risky patterns). |
+| `src/languages/cpp/interpreter.ts` | Executes the program and records every step; language rules for C++, C, Java and Python. |
+| `src/languages/python/parser.ts` | Reads Python (indentation, `range`, lists, f-strings…) into the shared program tree. |
+| `src/lessons/index.ts` | Topics and lessons with C++ starter code and checks. |
+| `src/lessons/variants.ts` | The same lessons in Python, Java and C, plus Playground starters. |
+| `src/lessons/checks.ts` | After a run, checks the result (sorted? right index? right output?) and explains logic mistakes. |
+| `src/lib/monaco.ts` | Sets up the editor: languages, theme, Format action. |
+| `src/lib/editor.worker.ts` | Monaco's own background worker (editor features only). |
+| `src/lib/format.ts` | Re-indents C/C++/Java code for the Format button. |
+| `src/lib/storage.ts` | Saves snippets, drafts and settings in the browser. |
+| `tests/*.test.ts` | Automated tests (`npm test`): engine, every lesson in every language, Python/Java/C and input. |
+| `vite.config.ts` | Build settings for Vite. |
+| `.github/workflows/deploy.yml` | Builds, tests and publishes the site to GitHub Pages on every push to `main`. |
+
 ## Modules
 
 - **Ready:** Arrays (traversal, insertion, deletion, reverse), Searching (linear, binary), Sorting (bubble, selection, insertion, merge, quick).

@@ -1,3 +1,14 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The code editor panel (Monaco, the editor used by VS Code).
+ *
+ * HOW IT WORKS
+ *   - Shows the code with highlighting for the chosen language.
+ *   - Highlights the line and the exact expression of the current step, and marks
+ *     error lines with red squiggles and gutter icons from the diagnostics.
+ *   - Ctrl/Cmd+Enter runs the program and F10 steps, even while typing.
+ *   - Gives App a small handle (reveal a line, format the code) through handleRef.
+ */
 import { useEffect, useRef } from 'react';
 import Editor, { type OnMount } from '@monaco-editor/react';
 import type { Diagnostic, SrcLoc } from '../engine/types';

@@ -1,3 +1,21 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The Python front end: reads Python code (indentation and all) and translates it
+ *   into the same program tree that C++, C and Java use, so the same interpreter and
+ *   visualizer work for Python.
+ *
+ * HOW IT WORKS
+ *   - lexPython() turns the text into tokens and converts indentation into INDENT /
+ *     DEDENT tokens, ignoring line breaks inside brackets.
+ *   - PyParser builds the tree: def, if/elif/else, while, for, return, global,
+ *     assignments (including a, b = b, a), lists, slices, comprehensions, f-strings,
+ *     and keyword arguments such as print(x, end="").
+ *   - `for i in range(a, b, step)` becomes a counting loop, so i is drawn as a
+ *     pointer; `for x in items` becomes a for-each loop.
+ *   - The whole program (outside functions) becomes a function named "<module>".
+ *   - Error messages match Python's own (IndentationError, expected ':') and add a
+ *     hint, e.g. "Python uses 'and', not '&&'".
+ */
 import { CompileError, type Token } from '../cpp/lexer';
 import type { Expr, FuncDecl, Loc, Param, Program, Stmt, TypeSpec } from '../cpp/ast';
 

@@ -1,5 +1,17 @@
-// Logic checks: after a run completes, inspect the REAL trace (array states, output, comparison
-// lines) and explain logical mistakes — wrong order, lost values, wrong search result, wrong output.
+/*
+ * WHAT THIS FILE DOES
+ *   Lesson checks: after a run finishes, they decide whether the program actually
+ *   solved the lesson, and explain logic mistakes that are not crashes.
+ *
+ * HOW IT WORKS
+ *   They inspect the recorded trace (not just the output):
+ *   - "sorted": is the array sorted at the end? If not, it explains why: sorted in
+ *     the wrong direction (flipped comparison), values lost or duplicated (missing
+ *     temp variable in a swap), loops that stop too early, or nothing changed.
+ *   - "search": is the returned index right for the target? For binary search it
+ *     also checks the array is sorted and the low/high update rules.
+ *   - "output": does the printed output match the expected text?
+ */
 import type { Diagnostic, RunResult, SValue, Step } from '../engine/types';
 
 export type LessonCheck =

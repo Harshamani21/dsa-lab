@@ -1,3 +1,26 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The main screen of DSA Lab. It puts the three panels together (code editor,
+ *   live visualization, learning panel), holds the app's state, and wires the
+ *   buttons, keyboard shortcuts and console to the execution engine.
+ *
+ * HOW IT WORKS
+ *   - State: the chosen language and lesson, the code, the last run's result
+ *     (a list of recorded steps), which step is on screen, and play/pause.
+ *   - Run / Debug: execute() sends the code to a sandboxed worker (engine/runner.ts).
+ *     The worker returns a RunResult: every step of the program with a snapshot of
+ *     all variables and arrays. Playing the animation just moves stepIdx forward.
+ *   - Console input: there is no input box. If the program reads input that has not
+ *     been typed yet, the engine stops and reports `needsInput`. The console asks the
+ *     user, the typed line is added to the input, and the program runs again from the
+ *     start with it. Runs are deterministic, so the replay matches exactly.
+ *   - After a finished run, the lesson's check (lessons/checks.ts) looks at the trace
+ *     and adds "correct" or "here is your mistake" messages.
+ *   - Drafts, snippets and the last language/lesson are kept in the browser's
+ *     localStorage (lib/storage.ts).
+ *   - Small components at the bottom: Btn (toolbar button), DebugBar (play, step,
+ *     timeline, speed), Sidebar (lesson list) and SnippetsModal (save/load code).
+ */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import CodeEditor, { type EditorHandle } from './components/CodeEditor';
 import Visualizer from './components/Visualizer';

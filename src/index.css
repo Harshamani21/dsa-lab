@@ -1,3 +1,13 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Global styles: Tailwind CSS, the fonts, the editor highlight colours for the
+ *   current line and error lines, and the small animations (swap, pop-in, fade-in).
+ *
+ * HOW IT WORKS
+ *   Tailwind provides the utility classes used in every component. The classes
+ *   defined here are the few things Tailwind cannot express, such as Monaco editor
+ *   decorations and keyframe animations used by the visualizer.
+ */
 @import "tailwindcss";
 
 @theme {

@@ -1,3 +1,18 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The right-hand learning panel with tabs: Lesson, Step, Variables, Call stack,
+ *   I/O, History and Issues.
+ *
+ * HOW IT WORKS
+ *   - Lesson: the topic's explanation and key ideas.
+ *   - Step: a plain-English sentence for the current step ("arr[1] > arr[2] -> 5 > 3
+ *     is true") plus loop and counter information.
+ *   - Variables / Call stack: the values in every active function at this step.
+ *   - I/O: output so far, and the input the user typed.
+ *   - History: every step as a clickable list to jump around.
+ *   - Issues: error and warning cards with "What your code is doing / What it should
+ *     do / Expected state / Hint" and a button that jumps to the line and step.
+ */
 import { useEffect, useRef } from 'react';
 import type { Diagnostic, RunResult, SObject, Step, SValue, SVar } from '../engine/types';
 import type { Lesson } from '../lessons';

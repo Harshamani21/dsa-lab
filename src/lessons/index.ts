@@ -1,5 +1,17 @@
-// DSA learning modules. Each lesson is real C++ that the engine executes; nothing here is a
-// pre-recorded animation. Optional `check`s inspect the actual trace afterwards to detect logic errors.
+/*
+ * WHAT THIS FILE DOES
+ *   The list of DSA topics and lessons (Arrays, Searching, Sorting, Strings,
+ *   Recursion, Stacks & Queues, Graphs, DP), each with its C++ starter code.
+ *
+ * HOW IT WORKS
+ *   - Each Lesson has a title, a summary, key ideas, code, example input and an
+ *     optional `check` that verifies the result after a run.
+ *   - "Challenge" lessons contain a deliberate bug for the student to find.
+ *   - lessonCode() returns the lesson in the chosen language, using variants.ts for
+ *     Python, Java and C, or a blank starter if that language has no version yet.
+ *   - Nothing here is a recorded animation: every lesson is real code that the
+ *     engine runs.
+ */
 import type { LessonCheck } from './checks';
 import type { Lang } from '../languages/cpp/ast';
 import { BLANK, VARIANTS } from './variants';

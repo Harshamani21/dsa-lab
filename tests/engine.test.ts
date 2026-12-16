@@ -1,3 +1,13 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Automated tests for the C++ engine. Run them with `npm test`.
+ *
+ * HOW IT WORKS
+ *   Each test runs a small program with runCpp() and checks the result: bubble sort
+ *   produces sorted output and swap events; out-of-bounds access, a missing
+ *   semicolon, an undeclared variable, an endless loop and endless recursion are
+ *   each caught with the right explanation; and the logic warnings appear.
+ */
 import { describe, it, expect } from 'vitest';
 import { runCpp } from '../src/languages/cpp';
 

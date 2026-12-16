@@ -1,4 +1,14 @@
-// Bundle Monaco locally (no CDN) with only the C++ language and the base editor worker.
+/*
+ * WHAT THIS FILE DOES
+ *   Sets up the Monaco code editor: loads it from the app's own files (no CDN),
+ *   registers the C++, Java and Python languages, and defines the dark theme.
+ *
+ * HOW IT WORKS
+ *   - Monaco needs a background worker for editing features; getWorker creates it
+ *     from lib/editor.worker.ts.
+ *   - loader.config({ monaco }) tells the React wrapper to use this local copy.
+ *   - A "Format document" action re-indents C++, C and Java code using format.ts.
+ */
 import * as monaco from '@monaco-esm/editor/editor.api.js';
 import '@monaco-esm/languages/definitions/cpp/register.js';
 import '@monaco-esm/languages/definitions/python/register.js';

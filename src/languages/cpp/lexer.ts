@@ -1,3 +1,16 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The lexer (tokenizer) for C, C++ and Java: it cuts the source text into tokens
+ *   such as numbers, names, strings and operators.
+ *
+ * HOW IT WORKS
+ *   - Skips spaces and comments, remembers #include lines, and applies simple
+ *     #define replacements.
+ *   - Reads numbers, 'c' characters and "strings" (with escapes like \n), and picks
+ *     the longest matching operator (so ">=" is one token, not ">" and "=").
+ *   - Every token keeps its line and column so errors can point at the exact spot.
+ *   - Problems such as an unclosed string become a CompileError with a hint.
+ */
 import type { Diagnostic } from '../../engine/types';
 
 export type TokType = 'num' | 'str' | 'char' | 'id' | 'op' | 'eof';

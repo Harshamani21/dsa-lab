@@ -1,5 +1,12 @@
-// Runs user code inside a dedicated Web Worker: no DOM, no access to the page, no network
-// use by the interpreter (it never calls eval/Function), and the main thread kills it on timeout.
+/*
+ * WHAT THIS FILE DOES
+ *   The code that runs inside the background worker (the sandbox).
+ *
+ * HOW IT WORKS
+ *   It receives { language, code, input } from runner.ts, calls runCode() from the
+ *   language engine, and posts the RunResult back. The worker has no access to the
+ *   page, and the interpreter never uses eval, so user code cannot touch the site.
+ */
 import { runCode } from '../languages/cpp';
 import type { Lang } from '../languages/cpp/ast';
 

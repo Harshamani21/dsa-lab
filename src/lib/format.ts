@@ -1,3 +1,12 @@
+/*
+ * WHAT THIS FILE DOES
+ *   The "Format" button for brace languages (C++, C, Java): fixes indentation.
+ *
+ * HOW IT WORKS
+ *   It walks the code line by line, counts { and } to know the nesting depth, and
+ *   re-indents each line with 4 spaces per level. It never moves or changes code,
+ *   it only changes leading spaces and removes trailing ones.
+ */
 /** Minimal C++ re-indenter: 4 spaces per brace level, trims trailing spaces. Does not reorder code. */
 export function formatCpp(src: string): string {
   const lines = src.replace(/\t/g, '    ').split('\n');

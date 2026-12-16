@@ -1,3 +1,14 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Describes the shape of a parsed program: the AST (abstract syntax tree).
+ *
+ * HOW IT WORKS
+ *   - Expr types are expressions (a number, a name, a + b, a call, arr[i] ...).
+ *   - Stmt types are statements (declarations, if, for, while, return ...).
+ *   - A Program is a list of functions plus global variables.
+ *   - All four languages are translated into these same shapes, which is why one
+ *     interpreter can run C++, C, Java and Python.
+ */
 export interface Loc {
   line: number;
   col: number;

@@ -1,7 +1,16 @@
-// Language-agnostic execution trace format.
-// Every language backend (currently: the C++ subset interpreter) produces a RunResult.
-// The UI (visualizer, learning panel, debugger) only ever reads this format, so adding a
-// new language means writing a new backend that emits the same trace.
+/*
+ * WHAT THIS FILE DOES
+ *   Defines the "trace" format: the data that describes one complete run of a
+ *   program. It is the contract between the execution engine and the screen.
+ *
+ * HOW IT WORKS
+ *   - A RunResult holds the output, the diagnostics (errors/warnings with
+ *     explanations) and a list of Steps.
+ *   - Each Step records the line, a description, the events (compare, swap, write,
+ *     call, output, input...) and a full snapshot of the call stack and objects.
+ *   - The UI only ever reads this format. Every language (C++, C, Java, Python)
+ *     produces the same structure, so the visualizer works for all of them.
+ */
 
 export interface SrcLoc {
   line: number;

@@ -1,3 +1,15 @@
+/*
+ * WHAT THIS FILE DOES
+ *   Runs the user's program safely in the background and returns the result.
+ *
+ * HOW IT WORKS
+ *   - Each run starts a fresh Web Worker (engine/worker.ts), sends it the code, the
+ *     language and the input typed so far, and waits for the RunResult.
+ *   - If the program takes longer than 10 seconds (for example an endless loop) the
+ *     worker is terminated and a friendly "timed out" error is returned instead.
+ *   - If the worker crashes, that is also turned into an error message, so the page
+ *     itself never freezes or breaks.
+ */
 import type { RunResult } from './types';
 import type { Lang } from '../languages/cpp/ast';
 import RunWorker from './worker.ts?worker';
